@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YsoWa Lite Credits</title>
+<style>
+:root{color-scheme:light dark;--bg:#f1f7f4;--card:#fff;--fg:#10261e;--soft:#526e63;--line:#d6e6df;--green:#25d366;--tag:#dcf5e6;--tagfg:#0b7a3b}
+@media(prefers-color-scheme:dark){:root{--bg:#10261f;--card:#1a3a2e;--fg:#e8f5ef;--soft:#9dc0b0;--line:#2a4d3f;--tag:#27533f;--tagfg:#3ee07a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,sans-serif}
+main{max-width:42rem;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}
+.lang{display:flex;justify-content:flex-end;gap:8px;align-items:center}
+select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+h1{font-size:2.3rem;line-height:1.2;margin:10px 0}
+p{margin:0;color:var(--soft)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:18px}
+.row{display:flex;gap:12px;align-items:center;padding:14px;border-top:1px solid var(--line)}
+.row:first-child{border:0}
+.av{flex:none;width:46px;height:46px;border-radius:10px;background:var(--green);color:#10261f;display:grid;place-items:center;font-weight:800}
+.info{flex:1;min-width:0}
+.info b{display:block;font-size:1rem}
+.info p{font-size:13px;line-height:1.45}
+.tag{background:var(--tag);color:var(--tagfg);border-radius:99px;padding:3px 10px;font-size:12px}
+.thanks{display:flex;gap:14px;padding:16px}
+.heart{color:var(--green);font-size:1.8rem;line-height:1}
+h2{font-size:1.1rem;margin:0 0 6px}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+  <div class="lang">
+    <label for="lang">🌐</label>
+    <select id="lang">
+      <option value="en">🇺🇸 English</option>
+      <option value="pt">🇧🇷 Português</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="ar">🇸🇦 العربية</option>
+      <option value="ms">🇲🇾 Bahasa Melayu</option>
+      <option value="ru">🇷🇺 Русский</option>
+      <option value="in">🇮🇩 Bahasa Indonesia</option>
+      <option value="hi">🇮🇳 हिन्दी</option>
+      <option value="it">🇮🇹 Italiano</option>
+    </select>
+  </div>
+  <h1 data-i="0"></h1>
+  <p data-i="1"></p>
+  <div class="box" id="people"></div>
+  <div class="box thanks"><span class="heart">♥</span><div><h2 data-i="9"></h2><p data-i="10"></p></div></div>
+  <footer data-i="11"></footer>
+</main>
+<script>
+// Índices: 0 título, 1 intro, 2 privacidade, 3 assistência/suporte/testes, 4 Intox, 5 Yasuo,
+// 6 colaborador, 7 e 8 (iguais a 2 e 3 para Victor/Bg, sem uso), 9 especiais, 10 texto, 11 rodapé
+const T={
+en:["Acknowledgements","This project only exists thanks to those who helped along the way. Heartfelt thanks to each of these people.","Privacy development","Development assistance • Technical support • Testing","Helped with parts of the mod's development and fixes.","Inspiration for recreating the source code and former creator of YsoWa (2022).","Contributor","","","Special thanks","Thank you to everyone who uses YsoWa Lite and helps keep the project alive by testing, reporting bugs or sharing it with friends.","YsoWa Lite · Fan project, non-profit and not affiliated with the developers of the original app."],
+pt:["Agradecimentos","Este projeto só existe graças a quem ajudou ao longo do caminho. Obrigado de coração a cada uma destas pessoas.","Desenvolvimento de privacidade","Assistência no desenvolvimento • Suporte técnico • Testes","Ajudou em algumas partes do desenvolvimento do mod e correções.","Inspiração por parte da recriação do código fonte e antigo criador da YsoWa (2022).","Colaborador","","","Agradecimentos especiais","Obrigado a todos que usam a YsoWa Lite e ajudam o projeto a continuar vivo, seja testando, reportando erros ou compartilhando com amigos.","YsoWa Lite · Projeto de fã, sem fins lucrativos e sem vínculo com os desenvolvedores do app original."],
+es:["Agradecimientos","Este proyecto solo existe gracias a quienes ayudaron en el camino. Gracias de corazón a cada una de estas personas.","Desarrollo de privacidad","Ayuda en el desarrollo • Soporte técnico • Pruebas","Ayudó en algunas partes del desarrollo del mod y en correcciones.","Inspiración para recrear el código fuente y antiguo creador de YsoWa (2022).","Colaborador","","","Agradecimientos especiales","Gracias a todos los que usan YsoWa Lite y ayudan a mantener vivo el proyecto probando, reportando errores o compartiéndolo con amigos.","YsoWa Lite · Proyecto de fans, sin fines de lucro y sin vínculo con los desarrolladores de la app original."],
+ar:["شكر وتقدير","هذا المشروع موجود بفضل من ساعدوا على طول الطريق. شكرًا من القلب لكل واحد منهم.","تطوير الخصوصية","المساعدة في التطوير • الدعم الفني • الاختبار","ساعد في بعض أجزاء تطوير التعديل وإصلاحه.","مصدر إلهام لإعادة بناء الشيفرة المصدرية والمنشئ السابق لـ YsoWa (2022).","مساهم","","","شكر خاص","شكرًا لكل من يستخدم YsoWa Lite ويساعد في استمرار المشروع بالاختبار أو الإبلاغ عن الأخطاء أو مشاركته مع الأصدقاء.","YsoWa Lite · مشروع من المعجبين، غير ربحي وغير تابع لمطوري التطبيق الأصلي."],
+ms:["Penghargaan","Projek ini wujud berkat mereka yang membantu sepanjang perjalanan. Terima kasih setulus hati kepada setiap seorang.","Pembangunan privasi","Bantuan pembangunan • Sokongan teknikal • Ujian","Membantu dalam sebahagian pembangunan dan pembaikan mod.","Inspirasi untuk membina semula kod sumber dan pencipta terdahulu YsoWa (2022).","Penyumbang","","","Penghargaan khas","Terima kasih kepada semua pengguna YsoWa Lite yang membantu projek ini terus hidup dengan menguji, melaporkan pepijat atau berkongsi dengan rakan.","YsoWa Lite · Projek peminat, bukan untuk keuntungan dan tidak berkaitan dengan pembangun aplikasi asal."],
+ru:["Благодарности","Этот проект существует только благодаря тем, кто помогал на этом пути. Сердечное спасибо каждому из них.","Разработка функций конфиденциальности","Помощь в разработке • Техподдержка • Тестирование","Помогал с некоторыми частями разработки мода и исправлениями.","Вдохновение для воссоздания исходного кода и прежний создатель YsoWa (2022).","Участник","","","Особая благодарность","Спасибо всем, кто пользуется YsoWa Lite и помогает проекту жить: тестирует, сообщает об ошибках или делится с друзьями.","YsoWa Lite · Фанатский некоммерческий проект, не связанный с разработчиками оригинального приложения."],
+in:["Ucapan terima kasih","Proyek ini ada berkat mereka yang membantu di sepanjang jalan. Terima kasih sepenuh hati kepada setiap orang ini.","Pengembangan privasi","Bantuan pengembangan • Dukungan teknis • Pengujian","Membantu beberapa bagian pengembangan dan perbaikan mod.","Inspirasi untuk membuat ulang kode sumber dan pembuat YsoWa sebelumnya (2022).","Kontributor","","","Terima kasih khusus","Terima kasih kepada semua pengguna YsoWa Lite yang membantu proyek ini tetap hidup dengan menguji, melaporkan bug, atau membagikannya ke teman.","YsoWa Lite · Proyek penggemar, nirlaba dan tidak berafiliasi dengan pengembang aplikasi asli."],
+hi:["आभार","यह प्रोजेक्ट उन लोगों की बदौलत है जिन्होंने इस सफ़र में मदद की। इनमें से हर एक को दिल से धन्यवाद।","प्राइवेसी डेवलपमेंट","डेवलपमेंट में सहायता • तकनीकी सहायता • टेस्टिंग","मॉड के डेवलपमेंट और सुधार के कुछ हिस्सों में मदद की।","सोर्स कोड दोबारा बनाने की प्रेरणा और YsoWa के पूर्व निर्माता (2022)।","सहयोगी","","","विशेष धन्यवाद","YsoWa Lite इस्तेमाल करने वाले सभी लोगों को धन्यवाद, जो टेस्ट करके, बग रिपोर्ट करके या दोस्तों से शेयर करके इस प्रोजेक्ट को ज़िंदा रखते हैं।","YsoWa Lite · फ़ैन प्रोजेक्ट, गैर-लाभकारी और मूल ऐप के डेवलपर्स से असंबद्ध।"],
+it:["Ringraziamenti","Questo progetto esiste solo grazie a chi ha aiutato lungo il percorso. Un grazie di cuore a ognuna di queste persone.","Sviluppo della privacy","Assistenza allo sviluppo • Supporto tecnico • Test","Ha aiutato in alcune parti dello sviluppo del mod e nelle correzioni.","Ispirazione per la ricreazione del codice sorgente ed ex creatore di YsoWa (2022).","Collaboratore","","","Ringraziamenti speciali","Grazie a tutti coloro che usano YsoWa Lite e tengono vivo il progetto testando, segnalando errori o condividendolo con gli amici.","YsoWa Lite · Progetto di fan, senza scopo di lucro e non affiliato agli sviluppatori dell'app originale."]
+};
+// [iniciais, nome, índice da descrição, etiqueta (vazia = colaborador)]
+const P=[["J","Jesús Muentes ♥",2,"WALiteX","GB Privacy • "],["V","Victor Mods (CHN)",3,"modderSAjud"],["B","Bg Modz",3,"bgmodz7"],["I","Intox #dev",4],["YM","Yasuo Modz",5]];
+const $=id=>document.getElementById(id),sel=$('lang');
+function el(tag,cls,text){const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;return e}
+function show(l){
+  if(l==='id')l='in';
+  if(!T[l])l='en';
+  const t=T[l],h=document.documentElement;
+  sel.value=l;h.lang=l==='in'?'id':l;h.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
+  $('people').replaceChildren(...P.map(([av,name,d,tag,pre])=>{
+    const row=el('div','row'),info=el('div','info');
+    const b=el('b','',name);b.dir='auto';
+    info.append(b,el('p','',(pre||'')+t[d]));
+    row.append(el('span','av',av),info,el('span','tag',tag||t[6]));
+    return row;
+  }));
+}
+let saved;
+try{saved=localStorage.getItem('lang')}catch(e){}
+sel.onchange=()=>{try{localStorage.setItem('lang',sel.value)}catch(e){}show(sel.value)};
+show(saved||new URLSearchParams(location.search).get('lang')||navigator.language.slice(0,2));
+</script>
+</body>
+</html>
